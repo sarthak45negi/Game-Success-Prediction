@@ -1,0 +1,10 @@
+{
+    "Logistic Regression": 0.6574623774679,
+    "Decision Tree": 0.6105205025541902,
+    "Random Forest": 0.6926687836531824,
+    "Extra Trees": 0.6716830042799945,
+    "Gradient Boosting": 0.6950158773988678,
+    "AdaBoost": 0.6399282065442496,
+    "XGBoost": 0.7071655391412398,
+    "CatBoost": 0.7053707027474804
+}
