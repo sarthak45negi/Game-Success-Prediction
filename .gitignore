@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ML Artifacts
+artifacts/
+models/
+*.pkl
+*.joblib
+
+# Dataset
+data/
+*.csv
+*.xls
+*.xlsx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+artifacts/raw.csv
+artifacts/train.csv
+artifacts/test.csv
+data/games.xls
+logs/
+
+*.egg-info/
+__pycache__/

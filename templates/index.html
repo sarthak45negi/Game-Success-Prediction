@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Success Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/6d2ea823d0.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🎮 Game Success Prediction</h1>
+        <p>Predict the commercial success of your game before release using Machine Learning.</p>
+    </div>
+
+    <form id="predictionForm">
+
+        <div class="card">
+            <h2>Release Information</h2>
+            <div class="grid">
+                <div class="input-group">
+                    <label>Release Date</label>
+                    <input type="date" id="release_date" required>
+                </div>
+                <div class="input-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="price" min="0" step="0.01" placeholder="19.99">
+                </div>
+                <div class="input-group">
+                    <label>Required Age</label>
+                    <select id="required_age">
+                        <option value="0">Everyone</option>
+                        <option value="7">7+</option>
+                        <option value="12">12+</option>
+                        <option value="16">16+</option>
+                        <option value="18">18+</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>DLC Count</label>
+                    <input type="number" id="dlc_count" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Achievements</label>
+                    <input type="number" id="achievements" value="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Platform Support</h2>
+            <div class="checkbox-grid">
+                <label><input type="checkbox" id="windows" checked> Windows</label>
+                <label><input type="checkbox" id="mac"> macOS</label>
+                <label><input type="checkbox" id="linux"> Linux</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Studio Information</h2>
+            <div class="grid">
+                <div class="input-group">
+                    <label>Developer</label>
+                    <input type="text" id="developers" placeholder="Rockstar Games">
+                </div>
+                <div class="input-group">
+                    <label>Publisher</label>
+                    <input type="text" id="publishers" placeholder="Rockstar Games">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Genres</h2>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="genres" value="Action"> Action</label>
+                <label><input type="checkbox" name="genres" value="Adventure"> Adventure</label>
+                <label><input type="checkbox" name="genres" value="RPG"> RPG</label>
+                <label><input type="checkbox" name="genres" value="Strategy"> Strategy</label>
+                <label><input type="checkbox" name="genres" value="Simulation"> Simulation</label>
+                <label><input type="checkbox" name="genres" value="Sports"> Sports</label>
+                <label><input type="checkbox" name="genres" value="Casual"> Casual</label>
+                <label><input type="checkbox" name="genres" value="Indie"> Indie</label>
+                <label><input type="checkbox" name="genres" value="Racing"> Racing</label>
+                <label><input type="checkbox" name="genres" value="Horror"> Horror</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Categories</h2>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="categories" value="Single-player"> Single-player</label>
+                <label><input type="checkbox" name="categories" value="Multi-player"> Multi-player</label>
+                <label><input type="checkbox" name="categories" value="Co-op"> Co-op</label>
+                <label><input type="checkbox" name="categories" value="Online Co-op"> Online Co-op</label>
+                <label><input type="checkbox" name="categories" value="PvP"> PvP</label>
+                <label><input type="checkbox" name="categories" value="Steam Achievements"> Steam Achievements</label>
+                <label><input type="checkbox" name="categories" value="Steam Cloud"> Steam Cloud</label>
+                <label><input type="checkbox" name="categories" value="Controller Support"> Controller Support</label>
+                <label><input type="checkbox" name="categories" value="VR Support"> VR Support</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Languages</h2>
+            <div class="grid">
+                <div>
+                    <label class="group-label">Supported Languages</label>
+                    <div class="checkbox-group-vertical">
+                        <label><input type="checkbox" name="supported_languages" value="English"> English</label>
+                        <label><input type="checkbox" name="supported_languages" value="French"> French</label>
+                        <label><input type="checkbox" name="supported_languages" value="German"> German</label>
+                        <label><input type="checkbox" name="supported_languages" value="Spanish"> Spanish</label>
+                        <label><input type="checkbox" name="supported_languages" value="Italian"> Italian</label>
+                        <label><input type="checkbox" name="supported_languages" value="Japanese"> Japanese</label>
+                        <label><input type="checkbox" name="supported_languages" value="Korean"> Korean</label>
+                        <label><input type="checkbox" name="supported_languages" value="Russian"> Russian</label>
+                        <label><input type="checkbox" name="supported_languages" value="Chinese"> Chinese</label>
+                    </div>
+                </div>
+                <div>
+                    <label class="group-label">Full Audio Languages</label>
+                    <div class="checkbox-group-vertical">
+                        <label><input type="checkbox" name="full_audio_languages" value="English"> English</label>
+                        <label><input type="checkbox" name="full_audio_languages" value="French"> French</label>
+                        <label><input type="checkbox" name="full_audio_languages" value="German"> German</label>
+                        <label><input type="checkbox" name="full_audio_languages" value="Spanish"> Spanish</label>
+                        <label><input type="checkbox" name="full_audio_languages" value="Japanese"> Japanese</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="predict-btn" type="submit">Predict Success</button>
+    </form>
+
+    <div class="result-card" id="resultCard">
+        <h2>Prediction Result</h2>
+        <div id="predictionResult">
+            Waiting for prediction...
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
