@@ -37,3 +37,4 @@ logs/
 *.egg-info/
 __pycache__/
 catboost_info
+notebook/catboost_info/
