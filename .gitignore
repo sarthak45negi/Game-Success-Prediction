@@ -11,8 +11,6 @@ env/
 
 # ML Artifacts
 models/
-*.pkl
-*.joblib
 
 # Dataset
 data/
@@ -32,9 +30,8 @@ artifacts/raw.csv
 artifacts/train.csv
 artifacts/test.csv
 data/games.xls
-logs/
 
+logs/
 *.egg-info/
-__pycache__/
-catboost_info
+catboost_info/
 notebook/catboost_info/
