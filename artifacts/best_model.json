@@ -1,0 +1,10 @@
+{
+    "Best Model": "XGBoost",
+    "Best Accuracy": 0.7085461825210548,
+    "Best Parameters": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "n_estimators": 200
+    },
+    "Cross Validation Score": 0.7043978481879831
+}

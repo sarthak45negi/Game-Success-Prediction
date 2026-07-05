@@ -10,7 +10,6 @@ env/
 .ipynb_checkpoints/
 
 # ML Artifacts
-artifacts/
 models/
 *.pkl
 *.joblib
@@ -37,3 +36,4 @@ logs/
 
 *.egg-info/
 __pycache__/
+catboost_info
